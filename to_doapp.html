@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do WebApp</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
+      width: 400px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    h2 {
+      text-align: center;
+      color: #0072ff;
+      margin-bottom: 20px;
+    }
+
+    .task-input {
+      display: flex;
+      margin-bottom: 15px;
+    }
+
+    .task-input input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px 0 0 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .task-input button {
+      padding: 10px 15px;
+      border: none;
+      background: #0072ff;
+      color: #fff;
+      border-radius: 0 8px 8px 0;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .task-input button:hover {
+      background: #0056b3;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: #f4f4f4;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+    }
+
+    li.completed {
+      text-decoration: line-through;
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .btns {
+      display: flex;
+      gap: 5px;
+    }
+
+    button.small {
+      padding: 5px 8px;
+      font-size: 14px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .complete-btn { background: #28a745; color: white; }
+    .delete-btn { background: #dc3545; color: white; }
+    .edit-btn { background: #ffc107; color: black; }
+
+    .section-title {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #0072ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>To-Do WebApp</h2>
+    
+    <div class="task-input">
+      <input type="text" id="taskInput" placeholder="Enter a new task">
+      <button onclick="addTask()">Add</button>
+    </div>
+
+    <div class="section-title">Pending Tasks</div>
+    <ul id="pendingList"></ul>
+
+    <div class="section-title">Completed Tasks</div>
+    <ul id="completedList"></ul>
+  </div>
+
+  <script>
+    function addTask() {
+      const taskInput = document.getElementById("taskInput");
+      const taskText = taskInput.value.trim();
+
+      if (taskText === "") {
+        alert("⚠ Please enter a task!");
+        return;
+      }
+
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <span>${taskText}</span>
+        <div class="btns">
+          <button class="small complete-btn" onclick="completeTask(this)">✔</button>
+          <button class="small edit-btn" onclick="editTask(this)">✏</button>
+          <button class="small delete-btn" onclick="deleteTask(this)">🗑</button>
+        </div>
+      `;
+
+      document.getElementById("pendingList").appendChild(li);
+      taskInput.value = "";
+    }
+
+    function completeTask(btn) {
+      const li = btn.parentElement.parentElement;
+      li.classList.add("completed");
+
+      document.getElementById("completedList").appendChild(li);
+      btn.remove(); // remove complete button once moved
+    }
+
+    function deleteTask(btn) {
+      const li = btn.parentElement.parentElement;
+      li.remove();
+    }
+
+    function editTask(btn) {
+      const li = btn.parentElement.parentElement;
+      const span = li.querySelector("span");
+      const newTask = prompt("Edit your task:", span.textContent);
+
+      if (newTask !== null && newTask.trim() !== "") {
+        span.textContent = newTask.trim();
+      }
+    }
+  </script>
+</body>
+</html>
